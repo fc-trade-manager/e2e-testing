@@ -4,6 +4,7 @@
 
 ![Playwright](https://img.shields.io/badge/Playwright-TypeScript-2EAD33?logo=playwright&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
+[![qa](https://github.com/fc-trade-manager/environment/actions/workflows/qa.yml/badge.svg)](https://github.com/fc-trade-manager/environment/actions/workflows/qa.yml)
 
 Automated **end-to-end tests** for [FC Trade Manager](https://github.com/fc-trade-manager/frontend), written with **Playwright** and TypeScript. They cover only the critical flows through the UI; detailed validations and error cases stay in the [API tests](https://github.com/fc-trade-manager/api-testing). They follow the E2E section of the [test plan](https://github.com/fc-trade-manager/docs).
 
@@ -21,6 +22,7 @@ Automated **end-to-end tests** for [FC Trade Manager](https://github.com/fc-trad
 - [Configuration](#configuration)
 - [Known issues found by the suite](#known-issues-found-by-the-suite)
 - [Known limitations](#known-limitations)
+- [Continuous Integration](#continuous-integration)
 - [Related repositories](#related-repositories)
 
 ---
@@ -124,6 +126,10 @@ When the front end is fixed, remove the `fixme` and the `isMobile` branch.
 - E2E-04 depends on the API alert interval (5 s in test mode) and polls for up to 30 s.
 - Error messages for a duplicate watchlist card and an invalid sale come from the API; the tests only check that an error is shown.
 - The mobile project covers the 360 px width only; it does not emulate real mobile devices.
+
+## Continuous integration
+
+This suite runs in the `qa` workflow of the [environment](https://github.com/fc-trade-manager/environment#continuous-integration-qa-pipeline) repository, against a fresh test-mode stack on every run. See that README for how to trigger it and where the reports are.
 
 ## Related repositories
 
